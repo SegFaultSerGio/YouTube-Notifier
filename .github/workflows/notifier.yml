@@ -2,7 +2,7 @@ name: YouTube Notifier
 
 on:
   schedule:
-    - cron: "*/15 * * * *"   # every 30 min
+    - cron: "*/5 * * * *"   # every 30 min
   workflow_dispatch:          # lets you run it manually
 
 permissions:
