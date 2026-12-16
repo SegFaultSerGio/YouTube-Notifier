@@ -5,8 +5,17 @@ import logging
 from discord_module import send_message_discord
 from my_config import BOT_TOKEN, TELEGRAM_CHANNEL_ID
 from notification_tracker import save_notified_video
+from pathlib import Path
 
+MESSAGE_FILE = Path(__file__).resolve().parent / "message.txt"
 logger = logging.getLogger(__name__)
+
+
+def load_message_template() -> str:
+    try:
+        return MESSAGE_FILE.read_text(encoding="utf-8").strip()
+    except FileNotFoundError:
+        return DEFAULT_MESSAGE
 
 async def send_message(session: aiohttp.ClientSession,
                        chat_id: str, text: str,
@@ -49,14 +58,7 @@ async def process_video(video: dict,
 
     try:
         logger.info(f"Sending notification for video: {title} (ID: {video_id})")
-
-        msg = (
-            "Ho caricato un nuovo video su YouTube, se potete venite a lasciare un like ed un commento, "
-            "sono enormemente di supporto per me e il canale, vi ringrazio ❤️⬇️\n\n"
-            f"{url}\n\n"
-            f"{title}"
-        )
-
+        msg = load_message_template().replace("{url}", url).replace("{title}", title)
 
         await send_message(session, TELEGRAM_CHANNEL_ID, msg)
         
