@@ -34,7 +34,7 @@ cron-job.org  --(POST every X min)-->  GitHub API  -->  GitHub Actions runs main
 ### 1. Repository
 
 1. Create a GitHub repo (public repos have unlimited free Actions minutes).
-2. Upload all the files above. `notified_videos.db` is optional: if it's missing, the first run creates it, saves the latest videos as already notified (without sending anything), and the workflow commits it to the repo. Upload an existing one only if you are migrating and want to keep its history.
+2. Upload all the files above, except `notified_videos.db`: if it's missing, the first run creates it, saves the latest videos as already notified (without sending anything), and the workflow commits it to the repo. Upload an existing one only if you are migrating and want to keep its history, don't use the one in this repository.
 3. A `.env` file is only needed if you want to run the script locally. On GitHub the same values come from Secrets (step 2), so the repo doesn't need it. If you do use one, add it to `.gitignore` so it never gets uploaded.
 
 `requirements.txt`:
