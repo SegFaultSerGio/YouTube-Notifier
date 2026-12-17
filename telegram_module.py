@@ -10,6 +10,13 @@ from pathlib import Path
 MESSAGE_FILE = Path(__file__).resolve().parent / "message.txt"
 logger = logging.getLogger(__name__)
 
+DEFAULT_MESSAGE = (
+    "Ho caricato un nuovo video su YouTube, se potete venite a lasciare un like ed un commento, "
+    "sono enormemente di supporto per me e il canale, vi ringrazio ❤️⬇️\n\n"
+    "{url}\n\n"
+    "{title}"
+)
+
 
 def load_message_template() -> str:
     try:
