@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 from my_config import CHANNEL_ID
 from notification_tracker import DB_FILE, load_notified_videos, save_notified_video
-from telegram_module import send_videos_async
+from notifier import send_videos_async
 from youtube_module import fetch_channel_videos
 
 
